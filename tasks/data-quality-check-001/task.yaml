@@ -1,0 +1,32 @@
+task_id: data-quality-check-001
+description: Write data quality checks that catch known issues in a dataset
+prompts:
+  - key: base
+    prompt: |-
+      The `public.events` table has data quality problems. Your job is to
+      write a SQL script that cleans the data:
+
+      1. Remove rows where `event_type` is NULL or empty string
+      2. Remove exact duplicate rows (same user_id, event_type, event_timestamp)
+      3. Remove rows where `event_timestamp` is in the future (after 2025-01-01)
+      4. Remove rows where `user_id` is negative
+
+      Write your cleanup script as `clean_events.sql` in /app/ and execute it.
+      Run it with: psql -f /app/clean_events.sql
+
+      The cleaned table should have exactly 800 valid rows remaining.
+author_name: dea-bench
+author_email: dea-bench
+difficulty: easy
+tags:
+  - sql
+  - data-quality
+  - data-cleaning
+  - deduplication
+  - postgres
+
+test_setup: |-
+  psql -c "SELECT count(*) as event_count FROM public.events"
+
+variants:
+  - environment: postgres

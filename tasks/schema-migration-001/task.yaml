@@ -1,0 +1,31 @@
+task_id: schema-migration-001
+description: Write a schema migration that adds columns and backfills data without downtime
+prompts:
+  - key: base
+    prompt: |-
+      The `public.orders` table needs a schema change. We need to:
+
+      1. Add a `status` column (VARCHAR(20), NOT NULL, default 'pending')
+      2. Add a `total_with_tax` column (NUMERIC(12,2))
+      3. Backfill `total_with_tax` as `total_amount * 1.08` for all existing rows
+      4. Add an index on the `status` column
+
+      Write a migration script as `migrate_orders.sql` in /app/ and execute it.
+      The migration must preserve all existing data.
+
+      Run it with: psql -f /app/migrate_orders.sql
+author_name: dea-bench
+author_email: dea-bench
+difficulty: easy
+tags:
+  - sql
+  - ddl
+  - schema-migration
+  - alter-table
+  - postgres
+
+test_setup: |-
+  psql -c "SELECT count(*) as order_count FROM public.orders"
+
+variants:
+  - environment: postgres

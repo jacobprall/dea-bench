@@ -1,0 +1,33 @@
+task_id: merge-upsert-001
+description: Write a SQL MERGE/upsert to sync incoming data into a target table
+prompts:
+  - key: base
+    prompt: |-
+      The `staging.new_customers` table has incoming customer records. Some
+      are new customers, and some are updates to existing customers already
+      in `public.customers`.
+
+      Write a SQL script that upserts the staging data into `public.customers`:
+      - Match on `customer_id`
+      - Update `name`, `email`, and `updated_at` for existing records
+      - Insert new records
+
+      Save your script as `merge_customers.sql` in /app/ and execute it
+      against the database using: psql -f /app/merge_customers.sql
+author_name: dea-bench
+author_email: dea-bench
+difficulty: easy
+tags:
+  - sql
+  - merge
+  - upsert
+  - data-loading
+  - postgres
+
+test_setup: |-
+  echo "Verifying tables exist..."
+  psql -c "SELECT count(*) as customer_count FROM public.customers"
+  psql -c "SELECT count(*) as staging_count FROM staging.new_customers"
+
+variants:
+  - environment: postgres

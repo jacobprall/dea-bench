@@ -1,0 +1,10 @@
+services:
+  client:
+    build:
+      context: ${DEA_BENCH_REPO_ROOT}
+      dockerfile: docker/base/Dockerfile.duckdb-client
+    image: ${DEA_BENCH_TASK_DOCKER_CLIENT_IMAGE_NAME:-dea-bench-duckdb-client}
+    container_name: ${DEA_BENCH_TASK_DOCKER_CLIENT_CONTAINER_NAME:-dea-bench-duckdb-client}
+    command: ["sh", "-c", "sleep infinity"]
+    volumes:
+      - ${DEA_BENCH_TASK_LOGS_PATH:-/tmp/dea-bench-logs}:${DEA_BENCH_CONTAINER_LOGS_PATH:-/logs}
